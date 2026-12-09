@@ -14,6 +14,7 @@ from torch.utils.data import DataLoader, RandomSampler
 
 from .data.windows import SplitSpec, WindowDataset, load_npz
 from .metrics import pinball_loss
+from .models.quantile_lstm import QuantileLSTM
 from .models.quantile_patchtst import QuantilePatchTST
 
 
@@ -29,10 +30,13 @@ def load_config(path: str, overrides=()) -> dict:
     return cfg
 
 
-def build_model(cfg: dict) -> QuantilePatchTST:
-    d, m = cfg["data"], cfg["model"]
-    return QuantilePatchTST(c_in=len(d["channels"]), seq_len=d["seq_len"], pred_len=d["pred_len"],
-                            quantiles=d["quantiles"], target_ch=d["channels"].index(d["target"]), **m)
+def build_model(cfg: dict):
+    """model.type selects the encoder: patchtst (default) or lstm (baseline)."""
+    d, m = cfg["data"], dict(cfg["model"])
+    kind = m.pop("type", "patchtst")
+    cls = {"patchtst": QuantilePatchTST, "lstm": QuantileLSTM}[kind]
+    return cls(c_in=len(d["channels"]), seq_len=d["seq_len"], pred_len=d["pred_len"],
+               quantiles=d["quantiles"], target_ch=d["channels"].index(d["target"]), **m)
 
 
 def make_loaders(cfg: dict, data: dict):
