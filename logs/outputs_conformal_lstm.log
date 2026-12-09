@@ -1,0 +1,23 @@
+loaded 1909 VMs x 12 horizons x 2580 steps in 14s; 70 shift VMs
+
+90% interval (coverage / width; settings tuned on VMs without a detected shift)
+  base     base                   all 0.889/6.47  shift 0.894/4.32  before 0.884 after1d 0.903  local err 0.033
+  trail    trail                  all 0.897/6.76  shift 0.888/4.57  before 0.869 after1d 0.902  local err 0.018
+  aci      aci_lr0.001            all 0.900/6.87  shift 0.898/4.83  before 0.882 after1d 0.909  local err 0.017
+  qt       qt_lr0.005             all 0.900/6.86  shift 0.900/4.70  before 0.896 after1d 0.905  local err 0.012
+  pid      pid_lr0.01_ki0.05      all 0.900/7.10  shift 0.902/5.10  before 0.897 after1d 0.907  local err 0.010
+
+80% interval (coverage / width; settings tuned on VMs without a detected shift)
+  base     base                   all 0.787/4.58  shift 0.800/3.00  before 0.784 after1d 0.810  local err 0.049
+  trail    trail                  all 0.797/4.72  shift 0.787/3.06  before 0.758 after1d 0.805  local err 0.025
+  aci      aci_lr0.001            all 0.800/4.76  shift 0.797/3.13  before 0.773 after1d 0.813  local err 0.024
+  qt       qt_lr0.005             all 0.800/4.87  shift 0.801/3.25  before 0.796 after1d 0.804  local err 0.012
+  pid      pid_lr0.01_ki0.05      all 0.800/5.11  shift 0.802/3.58  before 0.798 after1d 0.810  local err 0.010
+
+50% interval (coverage / width; settings tuned on VMs without a detected shift)
+  base     base                   all 0.488/2.24  shift 0.511/1.44  before 0.488 after1d 0.526  local err 0.062
+  trail    trail                  all 0.501/2.30  shift 0.494/1.45  before 0.456 after1d 0.516  local err 0.031
+  aci      aci_lr0.001            all 0.500/2.29  shift 0.497/1.45  before 0.462 after1d 0.518  local err 0.031
+  qt       qt_lr0.005             all 0.500/2.38  shift 0.498/1.55  before 0.496 after1d 0.494  local err 0.011
+  pid      pid_lr0.01_ki0.05      all 0.500/2.49  shift 0.499/1.68  before 0.499 after1d 0.498  local err 0.009
+done in 248s -> outputs/conformal_lstm

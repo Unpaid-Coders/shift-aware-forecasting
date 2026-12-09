@@ -1,0 +1,10 @@
+Loading python/gcc/11.3.0/nocuda/linux-rhel8-zen2/3.10.10
+  Loading requirement: gcc/11.3.0
+Traceback (most recent call last):
+  File "/cvmfs/hpcsw.umd.edu/spack-software/2023.11.20/views/2023/linux-rhel8-zen2/gcc@11.3.0/python-3.10.10/._mpi-nocuda/qd63fn2w5jnqtlfannzt4ilfsbb2xx7q/linux-rhel8-zen2/gcc/11.3.0/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/cvmfs/hpcsw.umd.edu/spack-software/2023.11.20/views/2023/linux-rhel8-zen2/gcc@11.3.0/python-3.10.10/._mpi-nocuda/qd63fn2w5jnqtlfannzt4ilfsbb2xx7q/linux-rhel8-zen2/gcc/11.3.0/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/scratch/zt1/project/msml612/user/sahil279/shift-aware-forecasting/src/msml612/train.py", line 10, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'

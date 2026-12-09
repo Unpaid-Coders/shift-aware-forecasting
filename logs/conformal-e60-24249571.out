@@ -1,0 +1,59 @@
+loaded 1909 VMs x 12 horizons x 2580 steps in 14s; 70 shift VMs
+level 90% h=1: 21s
+level 90% h=2: 21s
+level 90% h=5: 21s
+level 90% h=7: 21s
+level 90% h=8: 21s
+level 90% h=3: 21s
+level 90% h=6: 21s
+level 90% h=4: 21s
+level 90% h=9: 21s
+level 90% h=10: 21s
+level 80% h=1: 21s
+level 80% h=3: 21s
+level 80% h=4: 21s
+level 90% h=11: 21s
+level 80% h=2: 21s
+level 90% h=12: 22s
+level 80% h=5: 21s
+level 80% h=7: 21s
+level 80% h=6: 21s
+level 80% h=10: 21s
+level 80% h=9: 21s
+level 80% h=8: 21s
+level 80% h=11: 21s
+level 80% h=12: 22s
+level 50% h=1: 21s
+level 50% h=2: 21s
+level 50% h=4: 21s
+level 50% h=5: 21s
+level 50% h=6: 21s
+level 50% h=3: 22s
+level 50% h=7: 21s
+level 50% h=8: 21s
+level 50% h=9: 16s
+level 50% h=10: 15s
+level 50% h=11: 15s
+level 50% h=12: 15s
+
+90% interval (coverage / width; settings tuned on VMs without a detected shift)
+  base     base                   all 0.842/5.15  shift 0.847/3.39  before 0.843 after1d 0.835  local err 0.065
+  trail    trail                  all 0.897/5.76  shift 0.894/3.96  before 0.880 after1d 0.891  local err 0.019
+  aci      aci_lr0.001            all 0.900/5.87  shift 0.899/4.18  before 0.887 after1d 0.898  local err 0.019
+  qt       qt_lr0.005             all 0.900/5.87  shift 0.904/4.13  before 0.901 after1d 0.901  local err 0.013
+  pid      pid_lr0.01_ki0.05      all 0.900/6.10  shift 0.904/4.54  before 0.901 after1d 0.905  local err 0.011
+
+80% interval (coverage / width; settings tuned on VMs without a detected shift)
+  base     base                   all 0.727/3.80  shift 0.736/2.48  before 0.729 after1d 0.727  local err 0.086
+  trail    trail                  all 0.798/4.17  shift 0.795/2.75  before 0.774 after1d 0.791  local err 0.027
+  aci      aci_lr0.001            all 0.801/4.20  shift 0.799/2.81  before 0.780 after1d 0.798  local err 0.026
+  qt       qt_lr0.005             all 0.800/4.29  shift 0.805/2.96  before 0.801 after1d 0.805  local err 0.014
+  pid      pid_lr0.01_ki0.05      all 0.800/4.51  shift 0.805/3.30  before 0.800 after1d 0.810  local err 0.011
+
+50% interval (coverage / width; settings tuned on VMs without a detected shift)
+  base     base                   all 0.437/1.93  shift 0.448/1.28  before 0.438 after1d 0.447  local err 0.085
+  trail    trail                  all 0.503/2.09  shift 0.504/1.38  before 0.483 after1d 0.508  local err 0.033
+  aci      aci_lr0.001            all 0.501/2.08  shift 0.501/1.37  before 0.481 after1d 0.507  local err 0.033
+  qt       qt_lr0.005             all 0.500/2.15  shift 0.501/1.47  before 0.501 after1d 0.498  local err 0.012
+  pid      pid_lr0.01_ki0.05      all 0.500/2.24  shift 0.500/1.60  before 0.500 after1d 0.498  local err 0.010
+done in 141s -> outputs/conformal_zaratan_e60

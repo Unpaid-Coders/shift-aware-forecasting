@@ -1,0 +1,28 @@
+2026-11-10 07:07:57 START  job=23964176 name=qpatchtst node=gpu-b10-7.zaratan.umd.edu gpus=0
+2026-11-10 07:58:58 DONE   job=23964176 name=qpatchtst exit=0 see logs/qpatchtst-23964176.err
+2026-11-10 10:03:34 START  job=23993362 name=conformal node=compute-a5-9.zaratan.umd.edu cpus=8
+2026-11-10 10:07:42 DONE   job=23993362 name=conformal exit=0 see logs/conformal-23993362.err
+2026-11-11 02:49:27 START  job=23995554 name=injected-shifts node=gpu-b9-7.zaratan.umd.edu gpus=0
+2026-11-11 03:21:18 DONE   job=23995554 name=injected-shifts exit=0 see logs/injected-shifts-23995554.err
+2026-11-11 10:07:42 START  job=23992838 name=qpatchtst node=gpu-b9-1.zaratan.umd.edu gpus=0
+2026-11-11 10:07:45 FAIL   job=23992838 name=qpatchtst exit=1 see logs/qpatchtst-23992838.err
+2026-11-11 10:08:12 START  job=23992839 name=qpatchtst node=gpu-b9-1.zaratan.umd.edu gpus=0
+2026-11-11 10:08:13 FAIL   job=23992839 name=qpatchtst exit=1 see logs/qpatchtst-23992839.err
+2026-11-11 10:08:44 START  job=23992840 name=qpatchtst node=gpu-b9-1.zaratan.umd.edu gpus=0
+2026-11-11 10:08:45 FAIL   job=23992840 name=qpatchtst exit=1 see logs/qpatchtst-23992840.err
+2026-11-12 07:54:45 START  job=24015485 name=qpatchtst node=gpu-b10-7.zaratan.umd.edu gpus=0
+2026-11-12 07:55:09 START  job=24015486 name=qpatchtst node=gpu-b11-2.zaratan.umd.edu gpus=0
+2026-11-12 07:56:17 START  job=24015487 name=qpatchtst node=gpu-b11-2.zaratan.umd.edu gpus=0
+2026-11-12 08:54:24 DONE   job=24015486 name=qpatchtst exit=0 see logs/qpatchtst-24015486.err
+2026-11-12 08:54:24 DONE   job=24015485 name=qpatchtst exit=0 see logs/qpatchtst-24015485.err
+2026-11-12 09:32:00 DONE   job=24015487 name=qpatchtst exit=0 see logs/qpatchtst-24015487.err
+2026-11-15 01:21:38 START  job=24078050 name=injected-shifts node=gpu-b10-4.zaratan.umd.edu gpus=0
+2026-11-15 01:33:15 DONE   job=24078050 name=injected-shifts exit=0 see logs/injected-shifts-24078050.err
+2026-11-15 03:10:39 START  job=24078074 name=val-selection node=gpu-b10-6.zaratan.umd.edu gpus=0
+2026-11-15 03:30:09 DONE   job=24078074 name=val-selection exit=0 see logs/val-selection-24078074.err
+2026-11-24 09:37:24 START  job=24249572 name=conformal-e60-valsel node=compute-b7-3.zaratan.umd.edu cpus=8
+2026-11-24 09:37:24 START  job=24249571 name=conformal-e60 node=compute-b7-3.zaratan.umd.edu cpus=8
+2026-11-24 09:40:51 DONE   job=24249571 name=conformal-e60 exit=0 see logs/conformal-e60-24249571.err
+2026-11-24 09:41:35 DONE   job=24249572 name=conformal-e60-valsel exit=0 see logs/conformal-e60-valsel-24249572.err
+2026-11-25 14:56:24 START  job=24249595 name=split-conformal node=gpu-b10-5.zaratan.umd.edu gpus=0
+2026-11-25 15:17:54 DONE   job=24249595 name=split-conformal exit=0 see logs/split-conformal-24249595.err

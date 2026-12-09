@@ -1,0 +1,23 @@
+{
+ "90%": {
+  "base": "base",
+  "trail": "trail",
+  "aci": "aci_lr0.001",
+  "qt": "qt_lr0.005",
+  "pid": "pid_lr0.01_ki0.05"
+ },
+ "80%": {
+  "base": "base",
+  "trail": "trail",
+  "aci": "aci_lr0.001",
+  "qt": "qt_lr0.005",
+  "pid": "pid_lr0.01_ki0.05"
+ },
+ "50%": {
+  "base": "base",
+  "trail": "trail",
+  "aci": "aci_lr0.001",
+  "qt": "qt_lr0.005",
+  "pid": "pid_lr0.01_ki0.05"
+ }
+}

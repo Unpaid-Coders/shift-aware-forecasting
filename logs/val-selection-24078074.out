@@ -1,0 +1,455 @@
+Sun Nov 15 03:10:39 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 595.71.05              Driver Version: 595.71.05      CUDA Version: 13.2     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA A100-SXM4-40GB          On  |   00000000:41:00.0 Off |                    0 |
+| N/A   25C    P0             51W /  400W |       0MiB /  40960MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+Loading python/gcc/11.3.0/nocuda/linux-rhel8-zen2/3.10.10
+  Loading requirement: gcc/11.3.0
+=== validation: inject, forecast, select ===
+scale: 1909 VMs shifted between day 19.5 and day 20 -> data/injected_val
+{
+ "n_windows": 1628377,
+ "n_vms": 1909,
+ "split": "val",
+ "stride": 1,
+ "model_median": {
+  "mae": 2.5610342025756836,
+  "rmse": 8.132535934448242
+ },
+ "persistence": {
+  "mae": 4.304835319519043,
+  "rmse": 10.903141021728516
+ },
+ "seasonal_naive_1d": {
+  "mae": 4.3686299324035645,
+  "rmse": 11.234014511108398
+ },
+ "interval_90%": {
+  "coverage": 0.7763911532493557,
+  "width": 7.42051887512207,
+  "per_horizon_coverage": [
+   0.788097365636135,
+   0.7861161197702531,
+   0.7852651736532982,
+   0.787662666892006,
+   0.7715762245317492,
+   0.7739039692914126,
+   0.7761617437925817,
+   0.7789964625569396,
+   0.7627722691957388,
+   0.765233364799355,
+   0.7682277406678798,
+   0.7726800901948999
+  ]
+ },
+ "interval_80%": {
+  "coverage": 0.6599152903560249,
+  "width": 5.361358165740967,
+  "per_horizon_coverage": [
+   0.6793408989507038,
+   0.6714805104776232,
+   0.6708321579863064,
+   0.6705449628958163,
+   0.6534345149532348,
+   0.6539119832199154,
+   0.6575401649247833,
+   0.6596391021433611,
+   0.6457399957471862,
+   0.649285991720503,
+   0.6517528511525373,
+   0.6554795737067978
+  ]
+ },
+ "interval_50%": {
+  "coverage": 0.38634837232870195,
+  "width": 2.654390811920166,
+  "per_horizon_coverage": [
+   0.39809831205529056,
+   0.39696174121886796,
+   0.39557356627635926,
+   0.39257731958762887,
+   0.3845374769615769,
+   0.38625844796508285,
+   0.39099821407281127,
+   0.3887960893923415,
+   0.3765061536740747,
+   0.37274329626242664,
+   0.3759090286138516,
+   0.3772200722370437
+  ]
+ }
+}
+loaded 1909 VMs x 12 horizons x 853 steps in 5s; 1909 shift VMs
+level 90% h=3: 6s
+level 90% h=1: 6s
+level 90% h=7: 6s
+level 90% h=2: 6s
+level 90% h=4: 6s
+level 90% h=5: 6s
+level 90% h=6: 7s
+level 90% h=8: 7s
+level 90% h=9: 6s
+level 90% h=10: 6s
+level 90% h=11: 6s
+level 80% h=2: 6s
+level 80% h=1: 6s
+level 90% h=12: 6s
+level 80% h=3: 7s
+level 80% h=4: 7s
+level 80% h=5: 6s
+level 80% h=7: 6s
+level 80% h=8: 6s
+level 80% h=9: 6s
+level 80% h=10: 6s
+level 80% h=12: 6s
+level 80% h=6: 8s
+level 80% h=11: 8s
+level 50% h=1: 6s
+level 50% h=2: 6s
+level 50% h=3: 6s
+level 50% h=4: 6s
+level 50% h=5: 6s
+level 50% h=6: 6s
+level 50% h=7: 6s
+level 50% h=8: 6s
+level 50% h=9: 5s
+level 50% h=10: 5s
+level 50% h=11: 5s
+level 50% h=12: 5s
+
+90% interval (coverage / width; settings tuned on the shift VMs (overall and day-after coverage))
+  base   base                   all 0.761/7.82  shift 0.761/7.82  before 0.847 after1d 0.642  local err 0.131
+  trail  trail                  all 0.868/10.20  shift 0.868/10.20  before 0.894 after1d 0.822  local err 0.047
+  aci    aci_lr0.005            all 0.902/13.04  shift 0.902/13.04  before 0.904 after1d 0.891  local err 0.034
+  qt     qt_lr0.05              all 0.896/14.58  shift 0.896/14.58  before 0.899 after1d 0.892  local err 0.013
+  pid    pid_lr0.05_ki0.05      all 0.896/14.65  shift 0.896/14.65  before 0.899 after1d 0.892  local err 0.013
+
+80% interval (coverage / width; settings tuned on the shift VMs (overall and day-after coverage))
+  base   base                   all 0.643/5.63  shift 0.643/5.63  before 0.737 after1d 0.517  local err 0.153
+  trail  trail                  all 0.760/7.06  shift 0.760/7.06  before 0.794 after1d 0.694  local err 0.062
+  aci    aci_lr0.01             all 0.808/8.45  shift 0.808/8.45  before 0.805 after1d 0.805  local err 0.042
+  qt     qt_lr0.05              all 0.796/11.26  shift 0.796/11.26  before 0.800 after1d 0.793  local err 0.013
+  pid    pid_lr0.01_ki1         all 0.796/9.06  shift 0.796/9.06  before 0.799 after1d 0.791  local err 0.015
+
+50% interval (coverage / width; settings tuned on the shift VMs (overall and day-after coverage))
+  base   base                   all 0.374/2.77  shift 0.374/2.77  before 0.447 after1d 0.279  local err 0.135
+  trail  trail                  all 0.464/3.40  shift 0.464/3.40  before 0.500 after1d 0.389  local err 0.064
+  aci    aci_lr0.01             all 0.505/3.82  shift 0.505/3.82  before 0.502 after1d 0.496  local err 0.054
+  qt     qt_lr0.05              all 0.498/5.45  shift 0.498/5.45  before 0.500 after1d 0.495  local err 0.012
+  pid    pid_lr0.01_ki1         all 0.497/4.50  shift 0.497/4.50  before 0.499 after1d 0.494  local err 0.013
+done in 72s -> outputs/conformal_shift_scale_val
+=== test: clean data with the validation-selected settings ===
+loaded 1909 VMs x 12 horizons x 2580 steps in 14s; 70 shift VMs
+level 90% h=4: 22s
+level 90% h=2: 22s
+level 90% h=6: 22s
+level 90% h=7: 22s
+level 90% h=5: 22s
+level 90% h=3: 22s
+level 90% h=8: 22s
+level 90% h=1: 22s
+level 90% h=9: 20s
+level 80% h=2: 21s
+level 90% h=10: 22s
+level 80% h=1: 22s
+level 90% h=12: 22s
+level 90% h=11: 22s
+level 80% h=4: 22s
+level 80% h=3: 22s
+level 80% h=5: 20s
+level 80% h=6: 21s
+level 80% h=9: 21s
+level 80% h=7: 22s
+level 80% h=10: 22s
+level 80% h=8: 22s
+level 80% h=11: 22s
+level 80% h=12: 22s
+level 50% h=1: 21s
+level 50% h=2: 21s
+level 50% h=3: 21s
+level 50% h=4: 22s
+level 50% h=5: 22s
+level 50% h=7: 23s
+level 50% h=6: 23s
+level 50% h=8: 23s
+level 50% h=9: 17s
+level 50% h=10: 17s
+level 50% h=11: 16s
+level 50% h=12: 16s
+
+90% interval (coverage / width; settings reused from outputs/conformal_shift_scale_val/selected.json)
+  base   base                   all 0.851/5.28  shift 0.860/3.46  before 0.857 after1d 0.854  local err 0.062
+  trail  trail                  all 0.897/5.86  shift 0.892/4.03  before 0.875 after1d 0.889  local err 0.020
+  aci    aci_lr0.005            all 0.901/6.19  shift 0.900/4.79  before 0.895 after1d 0.899  local err 0.016
+  qt     qt_lr0.05              all 0.901/8.48  shift 0.906/7.99  before 0.901 after1d 0.914  local err 0.009
+  pid    pid_lr0.05_ki0.05      all 0.901/8.50  shift 0.906/8.02  before 0.901 after1d 0.914  local err 0.009
+
+80% interval (coverage / width; settings reused from outputs/conformal_shift_scale_val/selected.json)
+  base   base                   all 0.742/3.90  shift 0.759/2.53  before 0.755 after1d 0.750  local err 0.084
+  trail  trail                  all 0.798/4.25  shift 0.794/2.78  before 0.771 after1d 0.787  local err 0.028
+  aci    aci_lr0.01             all 0.801/4.40  shift 0.800/3.13  before 0.799 after1d 0.795  local err 0.019
+  qt     qt_lr0.05              all 0.801/6.65  shift 0.806/5.99  before 0.801 after1d 0.814  local err 0.009
+  pid    pid_lr0.01_ki1         all 0.799/4.89  shift 0.797/3.86  before 0.798 after1d 0.794  local err 0.010
+
+50% interval (coverage / width; settings reused from outputs/conformal_shift_scale_val/selected.json)
+  base   base                   all 0.444/1.98  shift 0.462/1.29  before 0.462 after1d 0.457  local err 0.089
+  trail  trail                  all 0.503/2.14  shift 0.502/1.39  before 0.482 after1d 0.497  local err 0.034
+  aci    aci_lr0.01             all 0.500/2.15  shift 0.500/1.42  before 0.498 after1d 0.494  local err 0.023
+  qt     qt_lr0.05              all 0.500/3.12  shift 0.500/2.62  before 0.500 after1d 0.498  local err 0.009
+  pid    pid_lr0.01_ki1         all 0.499/2.42  shift 0.496/1.83  before 0.501 after1d 0.488  local err 0.009
+done in 129s -> outputs/conformal_zaratan_valsel
+=== test: level with the validation-selected settings ===
+loaded 1909 VMs x 12 horizons x 2580 steps in 13s; 1909 shift VMs
+level 90% h=2: 21s
+level 90% h=5: 21s
+level 90% h=7: 21s
+level 90% h=4: 21s
+level 90% h=3: 21s
+level 90% h=1: 21s
+level 90% h=8: 22s
+level 90% h=6: 22s
+level 90% h=9: 21s
+level 80% h=3: 21s
+level 90% h=11: 21s
+level 80% h=1: 22s
+level 90% h=12: 22s
+level 80% h=4: 21s
+level 80% h=2: 22s
+level 90% h=10: 22s
+level 80% h=5: 20s
+level 80% h=7: 21s
+level 80% h=6: 21s
+level 80% h=8: 21s
+level 80% h=9: 21s
+level 80% h=10: 21s
+level 80% h=11: 22s
+level 80% h=12: 22s
+level 50% h=1: 21s
+level 50% h=2: 21s
+level 50% h=4: 21s
+level 50% h=5: 21s
+level 50% h=7: 21s
+level 50% h=3: 22s
+level 50% h=6: 22s
+level 50% h=8: 21s
+level 50% h=9: 17s
+level 50% h=10: 17s
+level 50% h=11: 16s
+level 50% h=12: 16s
+
+90% interval (coverage / width; settings reused from outputs/conformal_shift_scale_val/selected.json)
+  base   base                   all 0.857/4.93  shift 0.857/4.93  before 0.850 after1d 0.876  local err 0.059
+  trail  trail                  all 0.892/5.50  shift 0.892/5.50  before 0.895 after1d 0.900  local err 0.025
+  aci    aci_lr0.005            all 0.901/6.07  shift 0.901/6.07  before 0.900 after1d 0.909  local err 0.018
+  qt     qt_lr0.05              all 0.902/8.23  shift 0.902/8.23  before 0.902 after1d 0.898  local err 0.010
+  pid    pid_lr0.05_ki0.05      all 0.902/8.26  shift 0.902/8.26  before 0.902 after1d 0.898  local err 0.010
+
+80% interval (coverage / width; settings reused from outputs/conformal_shift_scale_val/selected.json)
+  base   base                   all 0.749/3.55  shift 0.749/3.55  before 0.740 after1d 0.782  local err 0.081
+  trail  trail                  all 0.793/3.88  shift 0.793/3.88  before 0.795 after1d 0.808  local err 0.036
+  aci    aci_lr0.01             all 0.801/4.10  shift 0.801/4.10  before 0.800 after1d 0.807  local err 0.022
+  qt     qt_lr0.05              all 0.802/6.32  shift 0.802/6.32  before 0.802 after1d 0.798  local err 0.010
+  pid    pid_lr0.01_ki1         all 0.799/4.53  shift 0.799/4.53  before 0.799 after1d 0.799  local err 0.012
+
+50% interval (coverage / width; settings reused from outputs/conformal_shift_scale_val/selected.json)
+  base   base                   all 0.449/1.73  shift 0.449/1.73  before 0.442 after1d 0.473  local err 0.091
+  trail  trail                  all 0.504/1.89  shift 0.504/1.89  before 0.500 after1d 0.505  local err 0.043
+  aci    aci_lr0.01             all 0.501/1.91  shift 0.501/1.91  before 0.500 after1d 0.497  local err 0.028
+  qt     qt_lr0.05              all 0.500/2.91  shift 0.500/2.91  before 0.500 after1d 0.498  local err 0.010
+  pid    pid_lr0.01_ki1         all 0.499/2.19  shift 0.499/2.19  before 0.499 after1d 0.498  local err 0.011
+done in 181s -> outputs/conformal_shift_level_valsel
+=== test: scale with the validation-selected settings ===
+loaded 1909 VMs x 12 horizons x 2580 steps in 13s; 1909 shift VMs
+level 90% h=4: 21s
+level 90% h=8: 21s
+level 90% h=7: 21s
+level 90% h=2: 21s
+level 90% h=3: 21s
+level 90% h=5: 22s
+level 90% h=6: 22s
+level 90% h=1: 22s
+level 90% h=10: 22s
+level 90% h=9: 22s
+level 90% h=11: 22s
+level 80% h=2: 22s
+level 80% h=1: 22s
+level 90% h=12: 23s
+level 80% h=3: 23s
+level 80% h=4: 22s
+level 80% h=7: 22s
+level 80% h=5: 22s
+level 80% h=8: 22s
+level 80% h=6: 22s
+level 80% h=9: 22s
+level 80% h=10: 22s
+level 80% h=11: 22s
+level 80% h=12: 22s
+level 50% h=1: 21s
+level 50% h=3: 22s
+level 50% h=4: 21s
+level 50% h=2: 24s
+level 50% h=5: 22s
+level 50% h=6: 22s
+level 50% h=8: 21s
+level 50% h=7: 23s
+level 50% h=9: 17s
+level 50% h=10: 17s
+level 50% h=11: 16s
+level 50% h=12: 16s
+
+90% interval (coverage / width; settings reused from outputs/conformal_shift_scale_val/selected.json)
+  base   base                   all 0.820/9.20  shift 0.820/9.20  before 0.850 after1d 0.630  local err 0.090
+  trail  trail                  all 0.892/10.83  shift 0.892/10.83  before 0.895 after1d 0.817  local err 0.030
+  aci    aci_lr0.005            all 0.901/11.87  shift 0.901/11.87  before 0.900 after1d 0.891  local err 0.022
+  qt     qt_lr0.05              all 0.900/15.39  shift 0.900/15.39  before 0.902 after1d 0.889  local err 0.009
+  pid    pid_lr0.05_ki0.05      all 0.900/15.42  shift 0.900/15.42  before 0.902 after1d 0.889  local err 0.009
+
+80% interval (coverage / width; settings reused from outputs/conformal_shift_scale_val/selected.json)
+  base   base                   all 0.707/6.70  shift 0.707/6.70  before 0.740 after1d 0.506  local err 0.112
+  trail  trail                  all 0.792/7.71  shift 0.792/7.71  before 0.795 after1d 0.687  local err 0.043
+  aci    aci_lr0.01             all 0.801/8.14  shift 0.801/8.14  before 0.800 after1d 0.805  local err 0.025
+  qt     qt_lr0.05              all 0.800/12.03  shift 0.800/12.03  before 0.802 after1d 0.790  local err 0.010
+  pid    pid_lr0.01_ki1         all 0.798/8.76  shift 0.798/8.76  before 0.799 after1d 0.785  local err 0.012
+
+50% interval (coverage / width; settings reused from outputs/conformal_shift_scale_val/selected.json)
+  base   base                   all 0.419/3.33  shift 0.419/3.33  before 0.442 after1d 0.269  local err 0.110
+  trail  trail                  all 0.499/3.81  shift 0.499/3.81  before 0.500 after1d 0.381  local err 0.051
+  aci    aci_lr0.01             all 0.501/3.89  shift 0.501/3.89  before 0.500 after1d 0.495  local err 0.033
+  qt     qt_lr0.05              all 0.499/5.70  shift 0.499/5.70  before 0.500 after1d 0.494  local err 0.009
+  pid    pid_lr0.01_ki1         all 0.498/4.36  shift 0.498/4.36  before 0.499 after1d 0.491  local err 0.011
+done in 185s -> outputs/conformal_shift_scale_valsel
+=== test: level_scale with the validation-selected settings ===
+loaded 1909 VMs x 12 horizons x 2580 steps in 13s; 1909 shift VMs
+level 90% h=2: 22s
+level 90% h=3: 22s
+level 90% h=1: 22s
+level 90% h=8: 22s
+level 90% h=4: 22s
+level 90% h=5: 22s
+level 90% h=6: 22s
+level 90% h=7: 23s
+level 90% h=9: 22s
+level 80% h=1: 22s
+level 90% h=10: 22s
+level 90% h=11: 22s
+level 80% h=3: 22s
+level 80% h=4: 22s
+level 80% h=2: 23s
+level 90% h=12: 24s
+level 80% h=5: 22s
+level 80% h=6: 22s
+level 80% h=7: 22s
+level 80% h=8: 22s
+level 80% h=9: 22s
+level 80% h=10: 22s
+level 80% h=11: 22s
+level 80% h=12: 22s
+level 50% h=1: 23s
+level 50% h=2: 22s
+level 50% h=3: 22s
+level 50% h=7: 22s
+level 50% h=4: 22s
+level 50% h=5: 23s
+level 50% h=6: 23s
+level 50% h=8: 22s
+level 50% h=9: 17s
+level 50% h=10: 17s
+level 50% h=11: 17s
+level 50% h=12: 17s
+
+90% interval (coverage / width; settings reused from outputs/conformal_shift_scale_val/selected.json)
+  base   base                   all 0.851/9.37  shift 0.851/9.37  before 0.850 after1d 0.844  local err 0.061
+  trail  trail                  all 0.893/10.44  shift 0.893/10.44  before 0.895 after1d 0.880  local err 0.024
+  aci    aci_lr0.005            all 0.901/11.43  shift 0.901/11.43  before 0.900 after1d 0.903  local err 0.019
+  qt     qt_lr0.05              all 0.900/14.95  shift 0.900/14.95  before 0.902 after1d 0.891  local err 0.009
+  pid    pid_lr0.05_ki0.05      all 0.900/14.98  shift 0.900/14.98  before 0.902 after1d 0.891  local err 0.009
+
+80% interval (coverage / width; settings reused from outputs/conformal_shift_scale_val/selected.json)
+  base   base                   all 0.743/6.87  shift 0.743/6.87  before 0.740 after1d 0.746  local err 0.080
+  trail  trail                  all 0.793/7.45  shift 0.793/7.45  before 0.795 after1d 0.783  local err 0.033
+  aci    aci_lr0.01             all 0.801/7.87  shift 0.801/7.87  before 0.800 after1d 0.808  local err 0.021
+  qt     qt_lr0.05              all 0.800/11.64  shift 0.800/11.64  before 0.802 after1d 0.792  local err 0.010
+  pid    pid_lr0.01_ki1         all 0.798/8.51  shift 0.798/8.51  before 0.799 after1d 0.794  local err 0.011
+
+50% interval (coverage / width; settings reused from outputs/conformal_shift_scale_val/selected.json)
+  base   base                   all 0.449/3.44  shift 0.449/3.44  before 0.442 after1d 0.464  local err 0.088
+  trail  trail                  all 0.499/3.71  shift 0.499/3.71  before 0.500 after1d 0.492  local err 0.040
+  aci    aci_lr0.01             all 0.501/3.77  shift 0.501/3.77  before 0.500 after1d 0.503  local err 0.027
+  qt     qt_lr0.05              all 0.499/5.49  shift 0.499/5.49  before 0.500 after1d 0.496  local err 0.009
+  pid    pid_lr0.01_ki1         all 0.499/4.22  shift 0.499/4.22  before 0.499 after1d 0.497  local err 0.010
+done in 186s -> outputs/conformal_shift_level_scale_valsel
+=== test: scale_x1.5 with the validation-selected settings ===
+loaded 1909 VMs x 12 horizons x 2580 steps in 12s; 1909 shift VMs
+level 90% h=2: 21s
+level 90% h=4: 21s
+level 90% h=8: 21s
+level 90% h=7: 21s
+level 90% h=5: 21s
+level 90% h=3: 21s
+level 90% h=1: 21s
+level 90% h=6: 22s
+level 90% h=9: 21s
+level 90% h=10: 21s
+level 90% h=11: 21s
+level 80% h=1: 21s
+level 80% h=2: 21s
+level 90% h=12: 22s
+level 80% h=3: 21s
+level 80% h=4: 21s
+level 80% h=5: 20s
+level 80% h=7: 21s
+level 80% h=6: 21s
+level 80% h=8: 21s
+level 80% h=9: 21s
+level 80% h=10: 21s
+level 80% h=11: 21s
+level 80% h=12: 21s
+level 50% h=2: 21s
+level 50% h=1: 22s
+level 50% h=4: 21s
+level 50% h=3: 22s
+level 50% h=5: 21s
+level 50% h=7: 21s
+level 50% h=6: 22s
+level 50% h=8: 21s
+level 50% h=9: 16s
+level 50% h=10: 16s
+level 50% h=11: 16s
+level 50% h=12: 16s
+
+90% interval (coverage / width; settings reused from outputs/conformal_shift_scale_val/selected.json)
+  base   base                   all 0.834/6.48  shift 0.834/6.48  before 0.850 after1d 0.736  local err 0.076
+  trail  trail                  all 0.895/7.37  shift 0.895/7.37  before 0.895 after1d 0.858  local err 0.023
+  aci    aci_lr0.005            all 0.901/7.87  shift 0.901/7.87  before 0.900 after1d 0.893  local err 0.018
+  qt     qt_lr0.05              all 0.901/10.55  shift 0.901/10.55  before 0.902 after1d 0.898  local err 0.009
+  pid    pid_lr0.05_ki0.05      all 0.901/10.57  shift 0.901/10.57  before 0.902 after1d 0.898  local err 0.009
+
+80% interval (coverage / width; settings reused from outputs/conformal_shift_scale_val/selected.json)
+  base   base                   all 0.722/4.77  shift 0.722/4.77  before 0.740 after1d 0.612  local err 0.098
+  trail  trail                  all 0.796/5.34  shift 0.796/5.34  before 0.795 after1d 0.742  local err 0.033
+  aci    aci_lr0.01             all 0.801/5.55  shift 0.801/5.55  before 0.800 after1d 0.801  local err 0.021
+  qt     qt_lr0.05              all 0.801/8.27  shift 0.801/8.27  before 0.802 after1d 0.798  local err 0.009
+  pid    pid_lr0.01_ki1         all 0.799/6.09  shift 0.799/6.09  before 0.799 after1d 0.794  local err 0.011
+
+50% interval (coverage / width; settings reused from outputs/conformal_shift_scale_val/selected.json)
+  base   base                   all 0.429/2.41  shift 0.429/2.41  before 0.442 after1d 0.339  local err 0.099
+  trail  trail                  all 0.502/2.69  shift 0.502/2.69  before 0.500 after1d 0.441  local err 0.040
+  aci    aci_lr0.01             all 0.501/2.72  shift 0.501/2.72  before 0.500 after1d 0.499  local err 0.026
+  qt     qt_lr0.05              all 0.500/3.92  shift 0.500/3.92  before 0.500 after1d 0.498  local err 0.009
+  pid    pid_lr0.01_ki1         all 0.499/3.04  shift 0.499/3.04  before 0.499 after1d 0.496  local err 0.010
+done in 182s -> outputs/conformal_shift_scale_x1.5_valsel

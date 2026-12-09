@@ -1,0 +1,61 @@
+Loading python/gcc/11.3.0/nocuda/linux-rhel8-zen2/3.10.10
+  Loading requirement: gcc/11.3.0
+loaded 1909 VMs x 12 horizons x 2580 steps in 17s; 70 shift VMs
+level 90% h=1: 20s
+level 90% h=2: 20s
+level 90% h=8: 21s
+level 90% h=6: 28s
+level 90% h=4: 29s
+level 90% h=3: 29s
+level 90% h=5: 29s
+level 90% h=7: 29s
+level 90% h=9: 21s
+level 90% h=10: 20s
+level 90% h=11: 20s
+level 80% h=1: 29s
+level 80% h=2: 29s
+level 80% h=3: 29s
+level 80% h=4: 29s
+level 90% h=12: 30s
+level 80% h=6: 20s
+level 80% h=5: 20s
+level 80% h=7: 20s
+level 50% h=1: 20s
+level 50% h=2: 20s
+level 50% h=3: 20s
+level 80% h=9: 29s
+level 80% h=10: 29s
+level 80% h=11: 29s
+level 80% h=8: 30s
+level 80% h=12: 31s
+level 50% h=4: 20s
+level 50% h=5: 20s
+level 50% h=6: 24s
+level 50% h=10: 23s
+level 50% h=11: 25s
+level 50% h=7: 27s
+level 50% h=8: 27s
+level 50% h=9: 27s
+level 50% h=12: 20s
+
+90% interval (selected on tune VMs; coverage / width)
+  base   base                   all 0.851/5.28  shift 0.860/3.46  before 0.857 after1d 0.854  local err 0.062
+  trail  trail                  all 0.897/5.86  shift 0.892/4.03  before 0.875 after1d 0.889  local err 0.020
+  aci    aci_lr0.001            all 0.900/5.97  shift 0.899/4.26  before 0.883 after1d 0.897  local err 0.019
+  qt     qt_lr0.005             all 0.900/5.95  shift 0.904/4.17  before 0.901 after1d 0.900  local err 0.013
+  pid    pid_lr0.01_ki0.05      all 0.900/6.19  shift 0.904/4.56  before 0.900 after1d 0.904  local err 0.011
+
+80% interval (selected on tune VMs; coverage / width)
+  base   base                   all 0.742/3.90  shift 0.759/2.53  before 0.755 after1d 0.750  local err 0.084
+  trail  trail                  all 0.798/4.25  shift 0.794/2.78  before 0.771 after1d 0.787  local err 0.028
+  aci    aci_lr0.001            all 0.801/4.29  shift 0.799/2.85  before 0.777 after1d 0.794  local err 0.027
+  qt     qt_lr0.005             all 0.800/4.37  shift 0.804/2.99  before 0.801 after1d 0.803  local err 0.014
+  pid    pid_lr0.01_ki0.05      all 0.800/4.59  shift 0.805/3.32  before 0.800 after1d 0.809  local err 0.011
+
+50% interval (selected on tune VMs; coverage / width)
+  base   base                   all 0.444/1.98  shift 0.462/1.29  before 0.462 after1d 0.457  local err 0.089
+  trail  trail                  all 0.503/2.14  shift 0.502/1.39  before 0.482 after1d 0.497  local err 0.034
+  aci    aci_lr0.001            all 0.501/2.14  shift 0.500/1.39  before 0.480 after1d 0.495  local err 0.033
+  qt     qt_lr0.005             all 0.500/2.20  shift 0.501/1.50  before 0.501 after1d 0.499  local err 0.012
+  pid    pid_lr0.01_ki0.05      all 0.500/2.30  shift 0.500/1.63  before 0.500 after1d 0.496  local err 0.010
+done in 177s -> outputs/conformal_zaratan

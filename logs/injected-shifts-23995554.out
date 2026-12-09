@@ -1,0 +1,421 @@
+Wed Nov 11 02:49:27 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 595.71.05              Driver Version: 595.71.05      CUDA Version: 13.2     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA A100-SXM4-40GB          On  |   00000000:41:00.0 Off |                    0 |
+| N/A   25C    P0             55W /  400W |       0MiB /  40960MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+Loading python/gcc/11.3.0/nocuda/linux-rhel8-zen2/3.10.10
+  Loading requirement: gcc/11.3.0
+=== level ===
+level: 1909 VMs shifted between day 23 and day 27 -> data/injected
+{
+ "n_windows": 4925220,
+ "n_vms": 1909,
+ "split": "test",
+ "stride": 1,
+ "model_median": {
+  "mae": 1.3291237354278564,
+  "rmse": 4.437334060668945
+ },
+ "persistence": {
+  "mae": 2.337459087371826,
+  "rmse": 5.87276554107666
+ },
+ "seasonal_naive_1d": {
+  "mae": 3.7354063987731934,
+  "rmse": 9.782694816589355
+ },
+ "interval_90%": {
+  "coverage": 0.8556356921517364,
+  "width": 4.990616321563721,
+  "per_horizon_coverage": [
+   0.8613581344318418,
+   0.8624545316200671,
+   0.8588565635139775,
+   0.8580512297047116,
+   0.8545480921437196,
+   0.8557613166633989,
+   0.8560857029252684,
+   0.8541057266126828,
+   0.8497621829190244,
+   0.8509922082143909,
+   0.8537182751533365,
+   0.851934423884663
+  ]
+ },
+ "interval_80%": {
+  "coverage": 0.7478781094553897,
+  "width": 3.604793071746826,
+  "per_horizon_coverage": [
+   0.7586291670264587,
+   0.7565826673712831,
+   0.7527923556888393,
+   0.7511469306550894,
+   0.743516693882137,
+   0.7450611408143507,
+   0.7454825320373137,
+   0.7446870025366504,
+   0.7406465048711358,
+   0.7439787884636875,
+   0.7456882084223581,
+   0.7463254184958389
+  ]
+ },
+ "interval_50%": {
+  "coverage": 0.4481722457717407,
+  "width": 1.7584713697433472,
+  "per_horizon_coverage": [
+   0.44899686599990857,
+   0.45435404373213445,
+   0.44954234502207513,
+   0.4497534657826598,
+   0.44632985312585777,
+   0.4498889133829151,
+   0.45302965009623436,
+   0.45000949847059385,
+   0.4419393114377724,
+   0.4419403273159483,
+   0.44480736113154157,
+   0.44747537157245454
+  ]
+ }
+}
+loaded 1909 VMs x 12 horizons x 2580 steps in 15s; 1909 shift VMs
+level 90% h=2: 22s
+level 90% h=1: 22s
+level 90% h=7: 22s
+level 90% h=3: 22s
+level 90% h=8: 22s
+level 90% h=4: 22s
+level 90% h=6: 22s
+level 90% h=5: 22s
+level 90% h=9: 21s
+level 90% h=10: 21s
+level 90% h=11: 21s
+level 90% h=12: 22s
+level 80% h=1: 21s
+level 80% h=2: 21s
+level 80% h=3: 21s
+level 80% h=4: 21s
+level 80% h=5: 20s
+level 80% h=6: 21s
+level 80% h=7: 21s
+level 80% h=9: 21s
+level 80% h=8: 21s
+level 80% h=10: 21s
+level 80% h=11: 21s
+level 80% h=12: 21s
+level 50% h=1: 22s
+level 50% h=2: 21s
+level 50% h=3: 21s
+level 50% h=5: 21s
+level 50% h=4: 21s
+level 50% h=6: 21s
+level 50% h=7: 21s
+level 50% h=8: 21s
+level 50% h=9: 16s
+level 50% h=11: 16s
+level 50% h=10: 16s
+level 50% h=12: 16s
+
+90% interval (coverage / width; settings reused from outputs/conformal_zaratan/selected.json)
+  base   base                   all 0.857/4.93  shift 0.857/4.93  before 0.850 after1d 0.876  local err 0.059
+  trail  trail                  all 0.892/5.50  shift 0.892/5.50  before 0.895 after1d 0.900  local err 0.025
+  aci    aci_lr0.001            all 0.899/5.68  shift 0.899/5.68  before 0.898 after1d 0.904  local err 0.023
+  qt     qt_lr0.005             all 0.900/5.62  shift 0.900/5.62  before 0.899 after1d 0.900  local err 0.016
+  pid    pid_lr0.01_ki0.05      all 0.900/5.86  shift 0.900/5.86  before 0.900 after1d 0.899  local err 0.013
+
+80% interval (coverage / width; settings reused from outputs/conformal_zaratan/selected.json)
+  base   base                   all 0.749/3.55  shift 0.749/3.55  before 0.740 after1d 0.782  local err 0.081
+  trail  trail                  all 0.793/3.88  shift 0.793/3.88  before 0.795 after1d 0.808  local err 0.036
+  aci    aci_lr0.001            all 0.799/3.94  shift 0.799/3.94  before 0.798 after1d 0.811  local err 0.034
+  qt     qt_lr0.005             all 0.801/4.01  shift 0.801/4.01  before 0.800 after1d 0.799  local err 0.017
+  pid    pid_lr0.01_ki0.05      all 0.801/4.22  shift 0.801/4.22  before 0.800 after1d 0.798  local err 0.013
+
+50% interval (coverage / width; settings reused from outputs/conformal_zaratan/selected.json)
+  base   base                   all 0.449/1.73  shift 0.449/1.73  before 0.442 after1d 0.473  local err 0.091
+  trail  trail                  all 0.504/1.89  shift 0.504/1.89  before 0.500 after1d 0.505  local err 0.043
+  aci    aci_lr0.001            all 0.502/1.89  shift 0.502/1.89  before 0.498 after1d 0.502  local err 0.042
+  qt     qt_lr0.005             all 0.501/1.97  shift 0.501/1.97  before 0.499 after1d 0.496  local err 0.015
+  pid    pid_lr0.01_ki0.05      all 0.500/2.06  shift 0.500/2.06  before 0.499 after1d 0.497  local err 0.012
+done in 192s -> outputs/conformal_shift_level
+=== scale ===
+scale: 1909 VMs shifted between day 23 and day 27 -> data/injected
+{
+ "n_windows": 4925220,
+ "n_vms": 1909,
+ "split": "test",
+ "stride": 1,
+ "model_median": {
+  "mae": 2.5694518089294434,
+  "rmse": 8.288666725158691
+ },
+ "persistence": {
+  "mae": 4.667363166809082,
+  "rmse": 11.527058601379395
+ },
+ "seasonal_naive_1d": {
+  "mae": 4.871592044830322,
+  "rmse": 12.80846881866455
+ },
+ "interval_90%": {
+  "coverage": 0.8233131885944196,
+  "width": 8.79387378692627,
+  "per_horizon_coverage": [
+   0.8360185500297146,
+   0.8326751427874243,
+   0.830473421471282,
+   0.829221517516242,
+   0.8213677709097403,
+   0.8222100090718197,
+   0.823240865863349,
+   0.8229348953492034,
+   0.8140607698324817,
+   0.814307831404858,
+   0.816429262805952,
+   0.8168183812072405
+  ]
+ },
+ "interval_80%": {
+  "coverage": 0.7105799591754919,
+  "width": 6.408918857574463,
+  "per_horizon_coverage": [
+   0.7319376450808389,
+   0.7220721085889447,
+   0.7205059906579463,
+   0.7172136310219447,
+   0.7064380282711746,
+   0.7060813700581186,
+   0.7074615809253412,
+   0.7080196552309144,
+   0.7004333736298343,
+   0.7014311691741927,
+   0.7025150288956271,
+   0.7028501257554828
+  ]
+ },
+ "interval_50%": {
+  "coverage": 0.4215140203939005,
+  "width": 3.1892249584198,
+  "per_horizon_coverage": [
+   0.43704804620237414,
+   0.43274885525232804,
+   0.4288622321372335,
+   0.42502364973042556,
+   0.42109494572448924,
+   0.42253610696010735,
+   0.4250023212868198,
+   0.42373357958245333,
+   0.4143287584952812,
+   0.40880624155551265,
+   0.4092587505678757,
+   0.40972495521503793
+  ]
+ }
+}
+loaded 1909 VMs x 12 horizons x 2580 steps in 14s; 1909 shift VMs
+level 90% h=4: 22s
+level 90% h=3: 22s
+level 90% h=2: 22s
+level 90% h=8: 23s
+level 90% h=7: 23s
+level 90% h=5: 23s
+level 90% h=1: 23s
+level 90% h=6: 23s
+level 90% h=9: 22s
+level 90% h=12: 22s
+level 80% h=1: 22s
+level 80% h=2: 22s
+level 90% h=11: 22s
+level 90% h=10: 22s
+level 80% h=3: 22s
+level 80% h=4: 22s
+level 80% h=5: 21s
+level 80% h=7: 21s
+level 80% h=6: 22s
+level 80% h=9: 21s
+level 80% h=8: 22s
+level 80% h=11: 22s
+level 80% h=10: 22s
+level 80% h=12: 22s
+level 50% h=2: 20s
+level 50% h=1: 22s
+level 50% h=3: 21s
+level 50% h=4: 21s
+level 50% h=5: 22s
+level 50% h=7: 22s
+level 50% h=6: 22s
+level 50% h=8: 22s
+level 50% h=9: 17s
+level 50% h=10: 16s
+level 50% h=11: 16s
+level 50% h=12: 16s
+
+90% interval (coverage / width; settings reused from outputs/conformal_zaratan/selected.json)
+  base   base                   all 0.820/9.20  shift 0.820/9.20  before 0.850 after1d 0.630  local err 0.090
+  trail  trail                  all 0.892/10.83  shift 0.892/10.83  before 0.895 after1d 0.817  local err 0.030
+  aci    aci_lr0.001            all 0.899/11.32  shift 0.899/11.32  before 0.898 after1d 0.844  local err 0.028
+  qt     qt_lr0.005             all 0.896/10.91  shift 0.896/10.91  before 0.899 after1d 0.842  local err 0.020
+  pid    pid_lr0.01_ki0.05      all 0.897/11.33  shift 0.897/11.33  before 0.900 after1d 0.866  local err 0.015
+
+80% interval (coverage / width; settings reused from outputs/conformal_zaratan/selected.json)
+  base   base                   all 0.707/6.70  shift 0.707/6.70  before 0.740 after1d 0.506  local err 0.112
+  trail  trail                  all 0.792/7.71  shift 0.792/7.71  before 0.795 after1d 0.687  local err 0.043
+  aci    aci_lr0.001            all 0.800/7.91  shift 0.800/7.91  before 0.798 after1d 0.719  local err 0.041
+  qt     qt_lr0.005             all 0.796/7.89  shift 0.796/7.89  before 0.800 after1d 0.752  local err 0.020
+  pid    pid_lr0.01_ki0.05      all 0.798/8.28  shift 0.798/8.28  before 0.800 after1d 0.773  local err 0.015
+
+50% interval (coverage / width; settings reused from outputs/conformal_zaratan/selected.json)
+  base   base                   all 0.419/3.33  shift 0.419/3.33  before 0.442 after1d 0.269  local err 0.110
+  trail  trail                  all 0.499/3.81  shift 0.499/3.81  before 0.500 after1d 0.381  local err 0.051
+  aci    aci_lr0.001            all 0.501/3.84  shift 0.501/3.84  before 0.498 after1d 0.401  local err 0.051
+  qt     qt_lr0.005             all 0.497/3.97  shift 0.497/3.97  before 0.499 after1d 0.470  local err 0.016
+  pid    pid_lr0.01_ki0.05      all 0.498/4.16  shift 0.498/4.16  before 0.499 after1d 0.483  local err 0.012
+done in 189s -> outputs/conformal_shift_scale
+=== level_scale ===
+level_scale: 1909 VMs shifted between day 23 and day 27 -> data/injected
+{
+ "n_windows": 4925220,
+ "n_vms": 1909,
+ "split": "test",
+ "stride": 1,
+ "model_median": {
+  "mae": 2.4658069610595703,
+  "rmse": 7.2506866455078125
+ },
+ "persistence": {
+  "mae": 4.4949541091918945,
+  "rmse": 10.23630428314209
+ },
+ "seasonal_naive_1d": {
+  "mae": 5.415942668914795,
+  "rmse": 12.709688186645508
+ },
+ "interval_90%": {
+  "coverage": 0.8510215972616334,
+  "width": 8.946579933166504,
+  "per_horizon_coverage": [
+   0.8612772701182996,
+   0.8594284195685871,
+   0.8563125910484515,
+   0.8548558748043411,
+   0.850000802546531,
+   0.8505157121276922,
+   0.8510284468874337,
+   0.8495850641375338,
+   0.8437368062821906,
+   0.844277659823034,
+   0.8461331222474792,
+   0.8451075235282322
+  ]
+ },
+ "interval_80%": {
+  "coverage": 0.7428867335180306,
+  "width": 6.558205604553223,
+  "per_horizon_coverage": [
+   0.7595028266953823,
+   0.7534313985436709,
+   0.7505171856809357,
+   0.7480966436887728,
+   0.7387168560981244,
+   0.7387736484461588,
+   0.7394916818693176,
+   0.7399452847458626,
+   0.7348340562999686,
+   0.7365799445330516,
+   0.7373307852410028,
+   0.7374206421849657
+  ]
+ },
+ "interval_50%": {
+  "coverage": 0.44859239697165376,
+  "width": 3.2846627235412598,
+  "per_horizon_coverage": [
+   0.4565926257028643,
+   0.4582337006156454,
+   0.4544449930208886,
+   0.4511919545405044,
+   0.4471464188240438,
+   0.44822896338459134,
+   0.45149302933314156,
+   0.45088376411691145,
+   0.4428501478102746,
+   0.440218210632181,
+   0.44076558986332787,
+   0.44105949527545824
+  ]
+ }
+}
+loaded 1909 VMs x 12 horizons x 2580 steps in 13s; 1909 shift VMs
+level 90% h=2: 21s
+level 90% h=3: 21s
+level 90% h=8: 21s
+level 90% h=5: 21s
+level 90% h=1: 22s
+level 90% h=4: 22s
+level 90% h=6: 22s
+level 90% h=7: 22s
+level 90% h=9: 21s
+level 90% h=10: 21s
+level 90% h=11: 21s
+level 90% h=12: 22s
+level 80% h=2: 21s
+level 80% h=3: 21s
+level 80% h=1: 22s
+level 80% h=4: 21s
+level 80% h=5: 21s
+level 80% h=7: 21s
+level 80% h=6: 21s
+level 80% h=8: 21s
+level 80% h=10: 21s
+level 80% h=11: 21s
+level 80% h=9: 21s
+level 80% h=12: 22s
+level 50% h=1: 22s
+level 50% h=2: 21s
+level 50% h=3: 21s
+level 50% h=4: 21s
+level 50% h=5: 21s
+level 50% h=7: 21s
+level 50% h=6: 22s
+level 50% h=8: 21s
+level 50% h=9: 16s
+level 50% h=10: 16s
+level 50% h=11: 16s
+level 50% h=12: 16s
+
+90% interval (coverage / width; settings reused from outputs/conformal_zaratan/selected.json)
+  base   base                   all 0.851/9.37  shift 0.851/9.37  before 0.850 after1d 0.844  local err 0.061
+  trail  trail                  all 0.893/10.44  shift 0.893/10.44  before 0.895 after1d 0.880  local err 0.024
+  aci    aci_lr0.001            all 0.899/10.81  shift 0.899/10.81  before 0.898 after1d 0.888  local err 0.022
+  qt     qt_lr0.005             all 0.898/10.60  shift 0.898/10.60  before 0.899 after1d 0.882  local err 0.016
+  pid    pid_lr0.01_ki0.05      all 0.899/11.02  shift 0.899/11.02  before 0.900 after1d 0.887  local err 0.013
+
+80% interval (coverage / width; settings reused from outputs/conformal_zaratan/selected.json)
+  base   base                   all 0.743/6.87  shift 0.743/6.87  before 0.740 after1d 0.746  local err 0.080
+  trail  trail                  all 0.793/7.45  shift 0.793/7.45  before 0.795 after1d 0.783  local err 0.033
+  aci    aci_lr0.001            all 0.799/7.58  shift 0.799/7.58  before 0.798 after1d 0.790  local err 0.032
+  qt     qt_lr0.005             all 0.799/7.68  shift 0.799/7.68  before 0.800 after1d 0.786  local err 0.016
+  pid    pid_lr0.01_ki0.05      all 0.799/8.04  shift 0.799/8.04  before 0.800 after1d 0.789  local err 0.013
+
+50% interval (coverage / width; settings reused from outputs/conformal_zaratan/selected.json)
+  base   base                   all 0.449/3.44  shift 0.449/3.44  before 0.442 after1d 0.464  local err 0.088
+  trail  trail                  all 0.499/3.71  shift 0.499/3.71  before 0.500 after1d 0.492  local err 0.040
+  aci    aci_lr0.001            all 0.500/3.72  shift 0.500/3.72  before 0.498 after1d 0.494  local err 0.040
+  qt     qt_lr0.005             all 0.499/3.86  shift 0.499/3.86  before 0.499 after1d 0.490  local err 0.014
+  pid    pid_lr0.01_ki0.05      all 0.499/4.03  shift 0.499/4.03  before 0.499 after1d 0.493  local err 0.011
+done in 187s -> outputs/conformal_shift_level_scale
